@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ZERO — Global Digital Empire</title>
+<meta name="description" content="ZERO: The AI-powered global super-app for Crypto, Sports, Travel, Marketplace & Digital Empire."/>
+<meta property="og:title" content="ZERO — Global Digital Empire"/>
+<meta property="og:description" content="Sports · Crypto · Travel · Marketplace · AI — One Unified Empire."/>
+<meta property="og:type" content="website"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+--gold:#d4a84b;
+--gold-bright:#f5c842;
+--gold-dim:#8a6820;
+--neon:#00e5ff;
+--neon-dim:#007a88;
+--neon-glow:0 0 20px #00e5ff88,0 0 60px #00e5ff33;
+--bg:#030508;
+--bg2:#07090f;
+--glass:rgba(255,255,255,0.035);
+--glass-border:rgba(212,168,75,0.18);
+--text:#e8e8f0;
+--text-dim:#7a7a99;
+--red:#ff3366;
+--green:#00ff88;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Syne',sans-serif;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CUSTOM CURSOR */
+#cursor{position:fixed;width:12px;height:12px;background:var(--gold-bright);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s,background .2s;mix-blend-mode:difference}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--neon);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .18s ease,width .2s,height .2s;opacity:.6}
+
+/* NOISE OVERLAY */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity:.025;pointer-events:none;z-index:1;animation:noiseShift 8s steps(10) infinite;
+}
+@keyframes noiseShift{0%{transform:translate(0,0)}20%{transform:translate(-2%,-1%)}40%{transform:translate(1%,2%)}60%{transform:translate(-1%,1%)}80%{transform:translate(2%,-2%)}100%{transform:translate(0,0)}}
+
+/* BACKGROUND ORBS */
+.bg-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(120px);opacity:.12;animation:orbFloat 20s ease-in-out infinite}
+.orb1{width:600px;height:600px;background:var(--gold);top:-200px;left:-100px;animation-delay:0s}
+.orb2{width:500px;height:500px;background:var(--neon);bottom:-150px;right:-100px;animation-delay:-7s}
+.orb3{width:400px;height:400px;background:#6600ff;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:-14s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-20px) scale(1.05)}66%{transform:translate(-20px,15px) scale(.95)}}
+
+/* NAVBAR */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 2.5rem;
+  background:rgba(3,5,8,0.7);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--glass-border);
+}
+.nav-logo{
+  font-family:'Space Mono',monospace;
+  font-size:1.8rem;font-weight:700;
+  background:linear-gradient(135deg,var(--gold-bright),var(--neon));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:-.02em;
+}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{
+  color:var(--text-dim);text-decoration:none;font-size:.82rem;
+  letter-spacing:.12em;text-transform:uppercase;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-actions{display:flex;gap:.75rem;align-items:center}
+.btn-lang{
+  background:none;border:1px solid var(--glass-border);
+  color:var(--text-dim);padding:.4rem .9rem;border-radius:6px;
+  font-size:.75rem;cursor:pointer;transition:all .2s;letter-spacing:.1em;
+}
+.btn-lang:hover{border-color:var(--gold);color:var(--gold)}
+.btn-signin{
+  background:linear-gradient(135deg,var(--gold),var(--gold-dim));
+  color:#000;padding:.5rem 1.2rem;border:none;border-radius:8px;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:.8rem;
+  cursor:pointer;letter-spacing:.08em;text-transform:uppercase;
+  transition:all .2s;box-shadow:0 0 20px rgba(212,168,75,0.3);
+}
+.btn-signin:hover{transform:translateY(-1px);box-shadow:0 0 30px rgba(212,168,75,0.5)}
+
+/* HERO */
+#hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;text-align:center;
+  padding:8rem 2rem 4rem;z-index:2;overflow:hidden;
+}
+
+/* 3D EARTH CANVAS */
+#earth-canvas{
+  position:absolute;inset:0;z-index:0;
+  opacity:.85;
+}
+
+.hero-content{position:relative;z-index:2}
+.hero-badge{
+  display:inline-block;
+  border:1px solid var(--glass-border);
+  background:var(--glass);
+  backdrop-filter:blur(12px);
+  padding:.4rem 1.2rem;border-radius:50px;
+  font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.5rem;
+  animation:fadeSlideUp .8s ease both;
+}
+.hero-title{
+  font-size:clamp(4rem,12vw,9rem);
+  font-weight:800;line-height:.9;
+  letter-spacing:-.04em;
+  animation:fadeSlideUp .8s ease .1s both;
+}
+.hero-title .zero-word{
+  display:block;
+  background:linear-gradient(135deg,var(--gold-bright) 0%,#fff 40%,var(--neon) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 40px rgba(212,168,75,0.4));
+}
+.hero-title .sub-word{
+  display:block;font-size:clamp(1.2rem,3vw,2rem);
+  font-weight:400;letter-spacing:.3em;color:var(--text-dim);
+  margin-top:.5rem;
+}
+.hero-desc{
+  max-width:520px;margin:.8rem auto 2rem;
+  color:var(--text-dim);font-size:1rem;line-height:1.6;
+  animation:fadeSlideUp .8s ease .2s both;
+}
+.hero-ctas{
+  display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  animation:fadeSlideUp .8s ease .3s both;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--gold),#c4902e);
+  color:#000;padding:.9rem 2.2rem;border:none;border-radius:10px;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;
+  cursor:pointer;letter-spacing:.06em;text-transform:uppercase;
+  box-shadow:0 0 30px rgba(212,168,75,0.4);transition:all .25s;
+  text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(212,168,75,0.6)}
+.btn-secondary{
+  background:rgba(0,229,255,0.08);
+  color:var(--neon);padding:.9rem 2.2rem;
+  border:1px solid rgba(0,229,255,0.3);border-radius:10px;
+  font-family:'Syne',sans-serif;font-weight:600;font-size:.9rem;
+  cursor:pointer;letter-spacing:.06em;text-transform:uppercase;
+  transition:all .25s;text-decoration:none;
+  display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-secondary:hover{background:rgba(0,229,255,0.15);box-shadow:var(--neon-glow)}
+
+/* LIVE STATS BAR */
+.stats-bar{
+  position:relative;z-index:2;
+  display:flex;justify-content:center;gap:0;
+  margin-top:4rem;
+  background:rgba(3,5,8,0.6);backdrop-filter:blur(20px);
+  border:1px solid var(--glass-border);border-radius:16px;
+  overflow:hidden;
+  animation:fadeSlideUp .8s ease .4s both;
+}
+.stat-item{
+  padding:1.2rem 2rem;text-align:center;flex:1;
+  border-right:1px solid var(--glass-border);min-width:120px;
+}
+.stat-item:last-child{border-right:none}
+.stat-val{
+  font-family:'Space Mono',monospace;font-size:1.4rem;font-weight:700;
+  background:linear-gradient(135deg,var(--gold),var(--neon));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.stat-lbl{font-size:.7rem;color:var(--text-dim);letter-spacing:.15em;text-transform:uppercase;margin-top:.2rem}
+
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTION COMMON */
+section{position:relative;z-index:2;padding:6rem 2rem}
+.section-label{
+  font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.75rem;font-family:'Space Mono',monospace;
+}
+.section-title{
+  font-size:clamp(2rem,5vw,3.5rem);font-weight:800;
+  letter-spacing:-.03em;line-height:1.1;margin-bottom:1rem;
+}
+.section-desc{color:var(--text-dim);font-size:1rem;line-height:1.7;max-width:480px}
+
+/* GLASS CARD */
+.glass-card{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(24px);
+  border-radius:20px;
+  padding:1.5rem;
+  transition:all .3s ease;
+  position:relative;overflow:hidden;
+}
+.glass-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(212,168,75,0.04),transparent,rgba(0,229,255,0.03));
+  pointer-events:none;
+}
+.glass-card:hover{
+  border-color:rgba(212,168,75,0.35);
+  transform:translateY(-4px);
+  box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 30px rgba(212,168,75,0.1);
+}
+
+/* DASHBOARD GRID */
+#dashboard{background:linear-gradient(180deg,var(--bg) 0%,#050810 100%)}
+.dashboard-grid{
+  max-width:1400px;margin:3rem auto 0;
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-template-rows:auto;
+  gap:1rem;
+}
+/* Card sizing */
+.card-wide{grid-column:span 8}
+.card-mid{grid-column:span 4}
+.card-third{grid-column:span 4}
+.card-full{grid-column:span 12}
+.card-half{grid-column:span 6}
+
+/* WORLD CUP CARD */
+.wc-card{background:linear-gradient(135deg,rgba(20,10,5,0.9),rgba(5,10,20,0.9));position:relative;overflow:hidden}
+.wc-card::after{
+  content:'⚽';position:absolute;right:-10px;bottom:-20px;
+  font-size:8rem;opacity:.06;pointer-events:none;
+}
+.wc-countdown{display:flex;gap:1rem;margin:1rem 0}
+.wc-unit{text-align:center;flex:1}
+.wc-num{
+  font-family:'Space Mono',monospace;font-size:2.5rem;font-weight:700;
+  background:linear-gradient(135deg,var(--gold-bright),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  line-height:1;
+}
+.wc-lbl{font-size:.6rem;color:var(--text-dim);letter-spacing:.2em;text-transform:uppercase;margin-top:.2rem}
+.wc-sep{font-size:2rem;color:var(--gold-dim);align-self:flex-start;padding-top:.3rem}
+
+/* CRYPTO TICKER */
+.crypto-list{display:flex;flex-direction:column;gap:.6rem;margin-top:1rem}
+.crypto-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.6rem .8rem;border-radius:10px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.05);
+  transition:background .2s;
+}
+.crypto-row:hover{background:rgba(255,255,255,0.06)}
+.crypto-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.crypto-name{font-weight:600;font-size:.85rem}
+.crypto-symbol{font-size:.7rem;color:var(--text-dim)}
+.crypto-price{font-family:'Space Mono',monospace;font-size:.88rem;font-weight:700}
+.crypto-change{font-size:.75rem;padding:.2rem .5rem;border-radius:6px;font-family:'Space Mono',monospace}
+.up{color:var(--green);background:rgba(0,255,136,.1)}
+.down{color:var(--red);background:rgba(255,51,102,.1)}
+
+/* MINI CHART */
+.mini-chart{height:40px;display:flex;align-items:flex-end;gap:2px;margin-top:.5rem}
+.chart-bar{flex:1;border-radius:2px 2px 0 0;min-height:4px;transition:height .3s}
+
+/* AI CHATBOT CARD */
+.chat-messages{
+  height:200px;overflow-y:auto;
+  display:flex;flex-direction:column;gap:.5rem;
+  margin-bottom:.75rem;padding:.5rem;
+  scrollbar-width:thin;scrollbar-color:var(--gold-dim) transparent;
+}
+.msg{padding:.5rem .75rem;border-radius:10px;font-size:.82rem;line-height:1.5;max-width:85%}
+.msg-ai{
+  background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.15);
+  color:var(--text);align-self:flex-start;
+}
+.msg-user{
+  background:linear-gradient(135deg,rgba(212,168,75,0.15),rgba(212,168,75,0.08));
+  border:1px solid rgba(212,168,75,0.2);
+  color:var(--gold-bright);align-self:flex-end;
+}
+.chat-input-row{display:flex;gap:.5rem}
+.chat-input{
+  flex:1;background:rgba(255,255,255,0.04);
+  border:1px solid var(--glass-border);border-radius:8px;
+  padding:.5rem .75rem;color:var(--text);font-family:'Syne',sans-serif;font-size:.82rem;
+  outline:none;transition:border .2s;
+}
+.chat-input:focus{border-color:var(--neon)}
+.chat-send{
+  background:linear-gradient(135deg,var(--neon-dim),var(--neon));
+  border:none;color:#000;padding:.5rem .9rem;border-radius:8px;
+  cursor:pointer;font-weight:700;font-size:.8rem;transition:all .2s;
+}
+.chat-send:hover{transform:scale(1.05)}
+
+/* MARKETPLACE SECTION */
+#marketplace{background:#050810}
+.products-grid{
+  max-width:1400px;margin:3rem auto 0;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem;
+}
+.product-card{
+  background:var(--glass);border:1px solid var(--glass-border);
+  backdrop-filter:blur(20px);border-radius:16px;overflow:hidden;
+  transition:all .3s;cursor:pointer;
+}
+.product-card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 20px 50px rgba(0,0,0,0.6),0 0 20px rgba(212,168,75,0.15)}
+.product-img{
+  width:100%;height:180px;object-fit:cover;
+  background:linear-gradient(135deg,#111,#1a1a2e);
+  display:flex;align-items:center;justify-content:center;font-size:3rem;
+}
+.product-body{padding:1rem}
+.product-badge{
+  font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--neon);background:rgba(0,229,255,0.1);
+  padding:.2rem .6rem;border-radius:4px;display:inline-block;margin-bottom:.5rem;
+}
+.product-name{font-weight:700;font-size:.95rem;margin-bottom:.3rem}
+.product-price{
+  font-family:'Space Mono',monospace;font-size:1.1rem;
+  background:linear-gradient(135deg,var(--gold-bright),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.product-actions{display:flex;gap:.5rem;margin-top:.8rem}
+.btn-cart{
+  flex:1;background:linear-gradient(135deg,var(--gold),var(--gold-dim));
+  border:none;color:#000;padding:.5rem;border-radius:8px;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;
+  cursor:pointer;transition:all .2s;
+}
+.btn-cart:hover{transform:scale(1.03)}
+.btn-wishlist{
+  background:rgba(255,255,255,0.05);border:1px solid var(--glass-border);
+  color:var(--text-dim);padding:.5rem .8rem;border-radius:8px;
+  cursor:pointer;transition:all .2s;font-size:.9rem;
+}
+.btn-wishlist:hover{color:var(--red);border-color:var(--red)}
+
+/* SPORTS HUB */
+#sports{background:linear-gradient(180deg,#050810,var(--bg))}
+.matches-grid{
+  max-width:1400px;margin:3rem auto 0;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem;
+}
+.match-card{padding:1.2rem}
+.match-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;font-size:.7rem;color:var(--text-dim);letter-spacing:.1em}
+.match-badge-live{color:var(--red);background:rgba(255,51,102,.12);padding:.2rem .6rem;border-radius:4px;font-family:'Space Mono',monospace;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.match-teams{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.team{text-align:center;flex:1}
+.team-flag{font-size:2rem;display:block;margin-bottom:.3rem}
+.team-name{font-size:.82rem;font-weight:600}
+.score-box{
+  text-align:center;padding:.5rem 1rem;
+  background:rgba(255,255,255,0.04);border-radius:10px;
+  font-family:'Space Mono',monospace;font-size:1.6rem;font-weight:700;
+  color:var(--gold-bright);
+}
+.score-sep{color:var(--text-dim);font-size:.9rem;margin:0 .2rem}
+
+/* TRAVEL SECTION */
+#travel{background:#050810}
+.travel-search{
+  max-width:900px;margin:2.5rem auto 0;
+  background:var(--glass);backdrop-filter:blur(24px);
+  border:1px solid var(--glass-border);border-radius:20px;padding:2rem;
+}
+.travel-tabs{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.tab-btn{
+  padding:.5rem 1.2rem;border-radius:8px;font-size:.82rem;
+  background:none;border:1px solid var(--glass-border);
+  color:var(--text-dim);cursor:pointer;font-family:'Syne',sans-serif;
+  transition:all .2s;
+}
+.tab-btn.active{background:linear-gradient(135deg,var(--gold),var(--gold-dim));color:#000;border-color:transparent;font-weight:700}
+.search-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.75rem}
+.field-group{display:flex;flex-direction:column;gap:.35rem}
+.field-label{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-dim)}
+.field-input{
+  background:rgba(255,255,255,0.04);border:1px solid var(--glass-border);
+  border-radius:8px;padding:.6rem .8rem;color:var(--text);
+  font-family:'Syne',sans-serif;font-size:.85rem;outline:none;transition:border .2s;
+}
+.field-input:focus{border-color:var(--gold)}
+.travel-results{
+  max-width:900px;margin:1.5rem auto 0;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;
+}
+.flight-card{padding:1.2rem}
+.flight-route{display:flex;align-items:center;gap:.5rem;margin:.75rem 0}
+.airport-code{font-family:'Space Mono',monospace;font-size:1.3rem;font-weight:700;color:var(--gold-bright)}
+.flight-line{flex:1;height:1px;background:linear-gradient(90deg,var(--gold-dim),var(--neon-dim));position:relative}
+.flight-line::after{content:'✈';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--bg);padding:0 .3rem;font-size:.8rem;color:var(--neon)}
+.flight-price{font-family:'Space Mono',monospace;font-size:1.2rem;color:var(--gold-bright)}
+
+/* LOYALTY / GAMIFICATION */
+.loyalty-bar{
+  height:8px;border-radius:4px;background:rgba(255,255,255,0.08);overflow:hidden;margin:.5rem 0;
+}
+.loyalty-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--neon));width:0%;transition:width 1.5s ease .5s}
+
+/* LIVE ACTIVITY POPUP */
+.activity-popup{
+  position:fixed;bottom:2rem;left:2rem;z-index:900;
+  background:rgba(7,9,15,0.95);backdrop-filter:blur(20px);
+  border:1px solid var(--glass-border);border-radius:14px;
+  padding:1rem 1.2rem;display:flex;align-items:center;gap:.75rem;
+  min-width:280px;max-width:340px;
+  transform:translateX(-120%);transition:transform .5s cubic-bezier(.16,1,.3,1);
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+}
+.activity-popup.show{transform:translateX(0)}
+.activity-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--neon));
+  display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;
+}
+.activity-text{font-size:.8rem;line-height:1.4}
+.activity-text strong{color:var(--gold)}
+.activity-time{font-size:.65rem;color:var(--text-dim);margin-top:.2rem;display:block;font-family:'Space Mono',monospace}
+
+/* ADMIN DASHBOARD */
+#admin{
+  background:linear-gradient(135deg,#020305,#050208);
+  border-top:1px solid rgba(255,0,100,.1);
+}
+.admin-locked{
+  text-align:center;padding:4rem 2rem;
+  background:rgba(255,0,50,.03);border:1px solid rgba(255,0,50,.15);
+  border-radius:20px;max-width:500px;margin:2rem auto;
+}
+.admin-icon{font-size:4rem;margin-bottom:1rem;display:block}
+.admin-locked p{color:var(--text-dim);font-size:.9rem;margin:.5rem 0 1.5rem}
+.admin-login{display:flex;flex-direction:column;gap:.75rem;max-width:320px;margin:0 auto}
+.admin-grid{
+  max-width:1400px;margin:2rem auto 0;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;
+}
+.admin-stat{padding:1.2rem;text-align:center}
+.admin-stat-val{font-family:'Space Mono',monospace;font-size:2rem;font-weight:700;color:var(--gold-bright)}
+.admin-stat-lbl{font-size:.72rem;color:var(--text-dim);letter-spacing:.15em;text-transform:uppercase;margin-top:.3rem}
+
+/* AD SLOTS */
+.ad-banner{
+  max-width:1400px;margin:1rem auto;
+  background:linear-gradient(135deg,rgba(212,168,75,0.05),rgba(0,229,255,0.03));
+  border:1px dashed rgba(212,168,75,0.2);border-radius:12px;
+  padding:1.2rem 2rem;display:flex;align-items:center;justify-content:space-between;
+  font-size:.78rem;color:var(--text-dim);
+}
+.ad-tag{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dim)}
+
+/* FOOTER */
+footer{
+  position:relative;z-index:2;
+  background:rgba(3,5,8,0.95);
+  border-top:1px solid var(--glass-border);
+  padding:3rem 2rem 2rem;text-align:center;
+}
+.footer-logo{
+  font-family:'Space Mono',monospace;font-size:2.5rem;font-weight:700;
+  background:linear-gradient(135deg,var(--gold-bright),var(--neon));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:.5rem;
+}
+.footer-sub{color:var(--text-dim);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:2rem}
+.footer-links{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-bottom:2rem}
+.footer-links a{color:var(--text-dim);text-decoration:none;font-size:.82rem;transition:color .2s}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{font-size:.72rem;color:var(--text-dim);opacity:.5}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:2px}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .card-wide,.card-mid,.card-third,.card-full,.card-half{grid-column:span 12}
+  nav{padding:.75rem 1.25rem}
+  .nav-links{display:none}
+  .stats-bar{flex-wrap:wrap}
+  .stat-item{min-width:50%}
+}
+@media(max-width:600px){
+  .hero-title{font-size:4.5rem}
+  .search-fields{grid-template-columns:1fr}
+  .matches-grid{grid-template-columns:1fr}
+}
+
+/* SECTION WRAPPER */
+.section-inner{max-width:1400px;margin:0 auto}
+.section-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem}
+.section-link{
+  color:var(--neon);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;border-bottom:1px solid rgba(0,229,255,0.3);
+  padding-bottom:2px;transition:all .2s;
+}
+.section-link:hover{color:var(--gold);border-color:var(--gold)}
+
+/* NEON LINE DECORATION */
+.neon-line{
+  width:60px;height:2px;
+  background:linear-gradient(90deg,var(--gold),var(--neon));
+  border-radius:1px;margin:.5rem 0 1.5rem;
+  box-shadow:0 0 10px rgba(0,229,255,0.4);
+}
+
+/* VISA INFO */
+.visa-grid{max-width:1400px;margin:2rem auto 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.visa-card{padding:1.2rem}
+.visa-flag{font-size:2rem;margin-bottom:.5rem}
+.visa-country{font-weight:700;font-size:.95rem;margin-bottom:.3rem}
+.visa-status{font-size:.75rem;padding:.25rem .6rem;border-radius:6px;display:inline-block}
+.visa-free{color:var(--green);background:rgba(0,255,136,.1)}
+.visa-required{color:var(--red);background:rgba(255,51,102,.1)}
+.visa-evisa{color:var(--neon);background:rgba(0,229,255,.1)}
+
+/* LOADING ANIMATION */
+.loading-dots{display:inline-flex;gap:.3rem}
+.loading-dots span{width:6px;height:6px;border-radius:50%;background:var(--neon);animation:dotBounce 1.2s ease-in-out infinite}
+.loading-dots span:nth-child(2){animation-delay:.2s}
+.loading-dots span:nth-child(3){animation-delay:.4s}
+@keyframes dotBounce{0%,80%,100%{transform:scale(.8);opacity:.4}40%{transform:scale(1.2);opacity:1}}
+
+/* GLITCH */
+.glitch{position:relative}
+.glitch::before,.glitch::after{
+  content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%;
+  background:var(--bg);-webkit-background-clip:text;
+}
+.glitch::before{color:var(--neon);animation:glitchTop 3s infinite 2s;clip-path:polygon(0 0,100% 0,100% 35%,0 35%);left:2px}
+.glitch::after{color:var(--gold);animation:glitchBot 3s infinite 2s;clip-path:polygon(0 65%,100% 65%,100% 100%,0 100%);left:-2px}
+@keyframes glitchTop{0%,100%{transform:translate(0)}20%{transform:translate(-2px,1px)}40%{transform:translate(2px,-1px)}60%{transform:translate(0)}}
+@keyframes glitchBot{0%,100%{transform:translate(0)}20%{transform:translate(2px,1px)}40%{transform:translate(-2px,-1px)}60%{transform:translate(0)}}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- BG ORBS -->
+<div class="bg-orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<!-- LIVE ACTIVITY POPUP -->
+<div class="activity-popup" id="activityPopup">
+  <div class="activity-avatar">🌍</div>
+  <div class="activity-text">
+    <span id="activityMsg"><strong>Khaled M.</strong> just placed an order from Cairo</span>
+    <span class="activity-time" id="activityTime">Just now</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">ZERO</div>
+  <ul class="nav-links">
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#marketplace">Market</a></li>
+    <li><a href="#sports">Sports</a></li>
+    <li><a href="#travel">Travel</a></li>
+    <li><a href="#crypto">Crypto</a></li>
+    <li><a href="#admin">Admin</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-lang" id="langToggle">🌐 AR</button>
+    <button class="btn-signin" onclick="showSignIn()">Sign In</button>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section id="hero">
+  <canvas id="earth-canvas"></canvas>
+  <div class="hero-content">
+    <span class="hero-badge">⚡ AI-Powered Global Empire — Version 1.0</span>
+    <h1 class="hero-title glitch" data-text="ZERO">
+      <span class="zero-word">ZERO</span>
+      <span class="sub-word">GLOBAL EMPIRE HUB</span>
+    </h1>
+    <p class="hero-desc">Sports · Crypto · Travel · Marketplace · AI — One unified platform engineered for the next billion users.</p>
+    <div class="hero-ctas">
+      <a href="#dashboard" class="btn-primary">⚡ Launch Dashboard</a>
+      <a href="#marketplace" class="btn-secondary">🌍 Explore Empire</a>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-item"><div class="stat-val" id="statUsers">284K</div><div class="stat-lbl">Active Users</div></div>
+      <div class="stat-item"><div class="stat-val" id="statTrades">$9.2M</div><div class="stat-lbl">Trade Volume</div></div>
+      <div class="stat-item"><div class="stat-val" id="statCountries">147</div><div class="stat-lbl">Countries</div></div>
+      <div class="stat-item"><div class="stat-val" id="statUptime">99.9%</div><div class="stat-lbl">Uptime</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AD BANNER -->
+<div class="ad-banner" style="position:relative;z-index:2">
+  <div><div class="ad-tag">Sponsored</div><span>🚀 Upgrade to ZERO Pro — Unlock AI Trading Signals, VIP Lounge & Priority Support</span></div>
+  <button class="btn-primary" style="font-size:.75rem;padding:.5rem 1.2rem">Get Pro →</button>
+</div>
+
+<!-- ===================== MAIN DASHBOARD ===================== -->
+<section id="dashboard">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-label">// COMMAND CENTER</div>
+        <h2 class="section-title">Global Empire Dashboard</h2>
+        <div class="neon-line"></div>
+      </div>
+      <a href="#" class="section-link">View All Widgets →</a>
+    </div>
+
+    <div class="dashboard-grid">
+
+      <!-- WORLD CUP COUNTDOWN -->
+      <div class="glass-card wc-card card-wide">
+        <div class="section-label">🏆 FIFA World Cup 2026 · USA · Canada · Mexico</div>
+        <h3 style="font-size:1.3rem;margin:.3rem 0 .5rem">Live Countdown — The Greatest Show on Earth</h3>
+        <div class="wc-countdown">
+          <div class="wc-unit"><div class="wc-num" id="wc-d">--</div><div class="wc-lbl">Days</div></div>
+          <div class="wc-sep">:</div>
+          <div class="wc-unit"><div class="wc-num" id="wc-h">--</div><div class="wc-lbl">Hours</div></div>
+          <div class="wc-sep">:</div>
+          <div class="wc-unit"><div class="wc-num" id="wc-m">--</div><div class="wc-lbl">Mins</div></div>
+          <div class="wc-sep">:</div>
+          <div class="wc-unit"><div class="wc-num" id="wc-s">--</div><div class="wc-lbl">Secs</div></div>
+        </div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem">
+          <span style="background:rgba(255,255,255,.06);padding:.3rem .7rem;border-radius:6px;font-size:.75rem">🇺🇸 USA</span>
+          <span style="background:rgba(255,255,255,.06);padding:.3rem .7rem;border-radius:6px;font-size:.75rem">🇨🇦 Canada</span>
+          <span style="background:rgba(255,255,255,.06);padding:.3rem .7rem;border-radius:6px;font-size:.75rem">🇲🇽 Mexico</span>
+          <span style="background:rgba(0,229,255,.08);padding:.3rem .7rem;border-radius:6px;font-size:.75rem;color:var(--neon)">48 Teams · 104 Matches</span>
+        </div>
+        <button class="btn-primary" style="margin-top:1rem;font-size:.78rem;padding:.6rem 1.4rem" onclick="showSection('sports')">🎯 Predict & Win $50,000 →</button>
+      </div>
+
+      <!-- LIVE USER STATS -->
+      <div class="glass-card card-mid">
+        <div class="section-label">📊 Live Platform Stats</div>
+        <div style="margin-top:.75rem;display:flex;flex-direction:column;gap:.6rem">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:.5rem;background:rgba(255,255,255,.03);border-radius:8px">
+            <span style="font-size:.8rem;color:var(--text-dim)">🟢 Online Now</span>
+            <span style="font-family:'Space Mono',monospace;font-size:.9rem;color:var(--green)" id="onlineCount">1,247</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:.5rem;background:rgba(255,255,255,.03);border-radius:8px">
+            <span style="font-size:.8rem;color:var(--text-dim)">💰 Today Revenue</span>
+            <span style="font-family:'Space Mono',monospace;font-size:.9rem;color:var(--gold-bright)">$24,810</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:.5rem;background:rgba(255,255,255,.03);border-radius:8px">
+            <span style="font-size:.8rem;color:var(--text-dim)">🌍 Top Region</span>
+            <span style="font-size:.82rem;color:var(--neon)">MENA 38%</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:.5rem;background:rgba(255,255,255,.03);border-radius:8px">
+            <span style="font-size:.8rem;color:var(--text-dim)">⚡ Tx/Second</span>
+            <span style="font-family:'Space Mono',monospace;font-size:.9rem;color:var(--gold-bright)" id="txSec">142</span>
+          </div>
+        </div>
+        <!-- Mini bar chart -->
+        <div class="mini-chart" style="margin-top:1rem" id="miniChart"></div>
+        <div style="font-size:.65rem;color:var(--text-dim);margin-top:.3rem;text-align:center">Weekly Traffic · last 7 days</div>
+      </div>
+
+      <!-- CRYPTO CARD -->
+      <div class="glass-card card-third" id="crypto">
+        <div class="section-label">💎 Live Crypto Prices</div>
+        <div class="crypto-list" id="cryptoList">
+          <div class="crypto-row">
+            <div style="display:flex;align-items:center;gap:.6rem">
+              <div class="crypto-icon" style="background:#f7931a22">₿</div>
+              <div><div class="crypto-name">Bitcoin</div><div class="crypto-symbol">BTC</div></div>
+            </div>
+            <div style="text-align:right">
+              <div class="crypto-price" id="btcPrice">$68,420</div>
+              <div class="crypto-change up" id="btcChange">+2.4%</div>
+            </div>
+          </div>
+          <div class="crypto-row">
+            <div style="display:flex;align-items:center;gap:.6rem">
+              <div class="crypto-icon" style="background:#627eea22">Ξ</div>
+              <div><div class="crypto-name">Ethereum</div><div class="crypto-symbol">ETH</div></div>
+            </div>
+            <div style="text-align:right">
+              <div class="crypto-price" id="ethPrice">$3,780</div>
+              <div class="crypto-change up" id="ethChange">+1.8%</div>
+            </div>
+          </div>
+          <div class="crypto-row">
+            <div style="display:flex;align-items:center;gap:.6rem">
+              <div class="crypto-icon" style="background:#f0b90b22">◈</div>
+              <div><div class="crypto-name">BNB</div><div class="crypto-symbol">BNB</div></div>
+            </div>
+            <div style="text-align:right">
+              <div class="crypto-price" id="bnbPrice">$612</div>
+              <div class="crypto-change down" id="bnbChange">-0.7%</div>
+            </div>
+          </div>
+          <div class="crypto-row">
+            <div style="display:flex;align-items:center;gap:.6rem">
+              <div class="crypto-icon" style="background:#26a17b22">$</div>
+              <div><div class="crypto-name">Solana</div><div class="crypto-symbol">SOL</div></div>
+            </div>
+            <div style="text-align:right">
+              <div class="crypto-price" id="solPrice">$182</div>
+              <div class="crypto-change up" id="solChange">+5.1%</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn-secondary" style="width:100%;margin-top:.75rem;justify-content:center;font-size:.78rem">📈 Virtual Trading Desk →</button>
+      </div>
+
+      <!-- AI CHATBOT -->
+      <div class="glass-card card-third">
+        <div class="section-label">🤖 ZERO AI Assistant</div>
+        <div style="font-size:.78rem;color:var(--text-dim);margin-bottom:.5rem">Ask about travel, crypto, or sports</div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg msg-ai">👋 Welcome to ZERO! I'm your AI assistant. Ask me about visa requirements, live crypto prices, World Cup predictions, or flight options.</div>
+        </div>
+        <div class="chat-input-row">
+          <input class="chat-input" id="chatInput" placeholder="Ask anything..." onkeydown="if(event.key==='Enter')sendChat()"/>
+          <button class="chat-send" onclick="sendChat()">→</button>
+        </div>
+      </div>
+
+      <!-- LOYALTY CARD -->
+      <div class="glass-card card-third">
+        <div class="section-label">⭐ Loyalty & Rewards</div>
+        <div style="margin-top:.5rem">
+          <div style="display:flex;justify-content:space-between;margin-bottom:.3rem">
+            <span style="font-size:.82rem">Your Points</span>
+            <span style="font-family:'Space Mono',monospace;color:var(--gold-bright);font-size:.88rem">2,840 pts</span>
+          </div>
+          <div class="loyalty-bar"><div class="loyalty-fill" id="loyaltyFill" style="width:57%"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:.65rem;color:var(--text-dim)">
+            <span>Silver</span><span>→ Gold at 5,000 pts</span>
+          </div>
+        </div>
+        <div style="margin-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:.5rem">
+          <div style="padding:.7rem;background:rgba(255,255,255,.03);border-radius:8px;text-align:center;cursor:pointer;border:1px solid var(--glass-border)">
+            <div style="font-size:1.3rem">🎁</div>
+            <div style="font-size:.72rem;color:var(--text-dim);margin-top:.2rem">Daily Reward</div>
+          </div>
+          <div style="padding:.7rem;background:rgba(255,255,255,.03);border-radius:8px;text-align:center;cursor:pointer;border:1px solid var(--glass-border)">
+            <div style="font-size:1.3rem">🏆</div>
+            <div style="font-size:.72rem;color:var(--text-dim);margin-top:.2rem">Leaderboard</div>
+          </div>
+          <div style="padding:.7rem;background:rgba(255,255,255,.03);border-radius:8px;text-align:center;cursor:pointer;border:1px solid var(--glass-border)">
+            <div style="font-size:1.3rem">💎</div>
+            <div style="font-size:.72rem;color:var(--text-dim);margin-top:.2rem">Redeem</div>
+          </div>
+          <div style="padding:.7rem;background:rgba(255,255,255,.03);border-radius:8px;text-align:center;cursor:pointer;border:1px solid var(--glass-border)">
+            <div style="font-size:1.3rem">🎯</div>
+            <div style="font-size:.72rem;color:var(--text-dim);margin-top:.2rem">Challenges</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAYMENT METHODS -->
+      <div class="glass-card card-third">
+        <div class="section-label">💳 Payment Gateway</div>
+        <div style="display:flex;flex-direction:column;gap:.5rem;margin-top:.5rem">
+          <div style="display:flex;align-items:center;gap:.75rem;padding:.6rem;background:rgba(255,255,255,.03);border-radius:8px;border:1px solid var(--glass-border)">
+            <span style="font-size:1.2rem">₿</span>
+            <div><div style="font-size:.82rem;font-weight:600">Crypto Wallets</div><div style="font-size:.68rem;color:var(--text-dim)">BTC · ETH · BNB · SOL · USDT</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:.75rem;padding:.6rem;background:rgba(255,255,255,.03);border-radius:8px;border:1px solid var(--glass-border)">
+            <span style="font-size:1.2rem">💳</span>
+            <div><div style="font-size:.82rem;font-weight:600">Stripe</div><div style="font-size:.68rem;color:var(--text-dim)">Visa · Mastercard · Apple Pay</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:.75rem;padding:.6rem;background:rgba(255,255,255,.03);border-radius:8px;border:1px solid var(--glass-border)">
+            <span style="font-size:1.2rem">📱</span>
+            <div><div style="font-size:.82rem;font-weight:600">Vodafone Cash · InstaPay</div><div style="font-size:.68rem;color:var(--text-dim)">MENA local payments</div></div>
+          </div>
+        </div>
+        <div style="margin-top:.75rem;display:flex;gap:.5rem">
+          <div style="flex:1;text-align:center;padding:.5rem;background:rgba(0,229,255,.05);border:1px solid rgba(0,229,255,.15);border-radius:8px;font-size:.68rem;color:var(--neon)">🔒 256-bit SSL</div>
+          <div style="flex:1;text-align:center;padding:.5rem;background:rgba(212,168,75,.05);border:1px solid rgba(212,168,75,.15);border-radius:8px;font-size:.68rem;color:var(--gold)">✅ PCI Compliant</div>
+        </div>
+      </div>
+
+    </div><!-- end dashboard-grid -->
+  </div>
+</section>
+
+<!-- ===================== MARKETPLACE ===================== -->
+<section id="marketplace">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-label">// GLOBAL MARKETPLACE</div>
+        <h2 class="section-title">Premium Products</h2>
+        <div class="neon-line"></div>
+        <p class="section-desc">Curated luxury verticals, affiliate products & user listings from 147 countries.</p>
+      </div>
+      <a href="#" class="section-link">Browse All →</a>
+    </div>
+    <!-- Category Tabs -->
+    <div style="display:flex;gap:.5rem;margin-top:1.5rem;flex-wrap:wrap">
+      <button class="tab-btn active" onclick="filterCat(this,'all')">All</button>
+      <button class="tab-btn" onclick="filterCat(this,'ai')">🤖 AI Products</button>
+      <button class="tab-btn" onclick="filterCat(this,'crypto')">💎 Crypto</button>
+      <button class="tab-btn" onclick="filterCat(this,'nft')">🖼 NFT</button>
+      <button class="tab-btn" onclick="filterCat(this,'trading')">📈 Trading</button>
+      <button class="tab-btn" onclick="filterCat(this,'logistics')">✈️ Logistics</button>
+    </div>
+    <div class="products-grid" id="productsGrid">
+      <!-- Products injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SPORTS HUB ===================== -->
+<section id="sports">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-label">// SPORTS HUB</div>
+        <h2 class="section-title">Live Scores & Predictions</h2>
+        <div class="neon-line"></div>
+      </div>
+      <a href="#" class="section-link">Full Schedule →</a>
+    </div>
+    <div class="matches-grid" id="matchesGrid">
+      <!-- Injected by JS -->
+    </div>
+    <!-- Leaderboard -->
+    <div class="glass-card" style="max-width:600px;margin:2rem auto 0">
+      <div class="section-label">🏆 Prediction Leaderboard · World Cup 2026</div>
+      <div style="margin-top:.75rem;display:flex;flex-direction:column;gap:.5rem" id="leaderboard">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TRAVEL HUB ===================== -->
+<section id="travel">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-label">// TRAVEL & IMMIGRATION</div>
+        <h2 class="section-title">Global Travel Intelligence</h2>
+        <div class="neon-line"></div>
+        <p class="section-desc">Flights, Hotels, Visa Requirements & Immigration Database for 200+ countries.</p>
+      </div>
+    </div>
+
+    <!-- Search Widget -->
+    <div class="travel-search">
+      <div class="travel-tabs">
+        <button class="tab-btn active">✈️ Flights</button>
+        <button class="tab-btn">🏨 Hotels</button>
+        <button class="tab-btn">🛂 Visa Info</button>
+        <button class="tab-btn">🗺 Immigration</button>
+      </div>
+      <div class="search-fields">
+        <div class="field-group">
+          <label class="field-label">From</label>
+          <input class="field-input" placeholder="Cairo (CAI)" value="Cairo (CAI)"/>
+        </div>
+        <div class="field-group">
+          <label class="field-label">To</label>
+          <input class="field-input" placeholder="Dubai (DXB)" value="Dubai (DXB)"/>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Depart</label>
+          <input class="field-input" type="date" value="2026-06-15"/>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Return</label>
+          <input class="field-input" type="date" value="2026-06-22"/>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Passengers</label>
+          <input class="field-input" placeholder="1 Adult" value="1 Adult"/>
+        </div>
+        <div class="field-group" style="justify-content:flex-end">
+          <label class="field-label" style="visibility:hidden">Search</label>
+          <button class="btn-primary" onclick="searchFlights()" style="width:100%">🔍 Search</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flight Results -->
+    <div class="travel-results" id="flightResults"></div>
+
+    <!-- Visa Info Grid -->
+    <div style="margin-top:3rem">
+      <div class="section-label">🛂 Visa Requirements Database</div>
+      <h3 style="font-size:1.2rem;margin:.3rem 0 .5rem">Quick Visa Check · Egyptian Passport</h3>
+      <div class="visa-grid" id="visaGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ADMIN DASHBOARD ===================== -->
+<section id="admin">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-label" style="color:var(--red)">// RESTRICTED ACCESS</div>
+        <h2 class="section-title">Admin Command Center</h2>
+        <div class="neon-line" style="background:linear-gradient(90deg,var(--red),var(--gold))"></div>
+      </div>
+    </div>
+
+    <!-- LOCKED STATE (shown by default) -->
+    <div id="adminLocked">
+      <div class="admin-locked">
+        <span class="admin-icon">🔐</span>
+        <h3 style="font-size:1.2rem;font-weight:700">Super Admin Only</h3>
+        <p>This dashboard is strictly protected. Only authorized administrators can access platform controls, ad management, and user data.</p>
+        <div class="admin-login">
+          <input class="field-input" type="email" placeholder="admin@zero.com" id="adminEmail"/>
+          <input class="field-input" type="password" placeholder="••••••••" id="adminPass"/>
+          <button class="btn-primary" onclick="tryAdminLogin()" style="justify-content:center">🔓 Authenticate</button>
+          <div style="font-size:.7rem;color:var(--text-dim);text-align:center">Protected by Zero Security Shield · 2FA Enabled</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN PANEL (hidden until login) -->
+    <div id="adminPanel" style="display:none">
+      <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:1.5rem;padding:.75rem 1.2rem;background:rgba(0,255,136,.05);border:1px solid rgba(0,255,136,.2);border-radius:10px">
+        <span style="color:var(--green)">✅</span>
+        <span style="font-size:.85rem;color:var(--green)">Super Admin Authenticated · shahmed754@gmail.com</span>
+      </div>
+      <div class="admin-grid">
+        <div class="glass-card admin-stat"><div class="admin-stat-val">$124K</div><div class="admin-stat-lbl">Total Revenue</div></div>
+        <div class="glass-card admin-stat"><div class="admin-stat-val">28.4K</div><div class="admin-stat-lbl">Total Users</div></div>
+        <div class="glass-card admin-stat"><div class="admin-stat-val">847</div><div class="admin-stat-lbl">Active Listings</div></div>
+        <div class="glass-card admin-stat"><div class="admin-stat-val">99.9%</div><div class="admin-stat-lbl">System Health</div></div>
+        <div class="glass-card admin-stat"><div class="admin-stat-val">$4.2K</div><div class="admin-stat-lbl">Ad Revenue</div></div>
+        <div class="glass-card admin-stat"><div class="admin-stat-val">147</div><div class="admin-stat-lbl">Countries</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem;margin-top:1rem">
+        <button class="btn-secondary" style="justify-content:center;padding:.7rem">📢 Manage Ads</button>
+        <button class="btn-secondary" style="justify-content:center;padding:.7rem">👥 User Management</button>
+        <button class="btn-secondary" style="justify-content:center;padding:.7rem">💰 Payment Logs</button>
+        <button class="btn-secondary" style="justify-content:center;padding:.7rem">🌍 SEO & Content</button>
+        <button class="btn-secondary" style="justify-content:center;padding:.7rem">🔒 Security Logs</button>
+        <button class="btn-primary" style="justify-content:center;padding:.7rem" onclick="document.getElementById('adminPanel').style.display='none';document.getElementById('adminLocked').style.display='block'">🚪 Sign Out</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ZERO</div>
+  <div class="footer-sub">Global Digital Empire · Powered by AI</div>
+  <div class="footer-links">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#marketplace">Marketplace</a>
+    <a href="#sports">Sports</a>
+    <a href="#travel">Travel</a>
+    <a href="#crypto">Crypto</a>
+    <a href="#">Terms</a>
+    <a href="#">Privacy</a>
+    <a href="#">API</a>
+  </div>
+  <div class="footer-copy">© 2026 ZERO Global Empire. All systems operational. Built with ⚡ and 🤖</div>
+</footer>
+
+<!-- ==================== SCRIPTS ==================== -->
+<script>
+// ---- CURSOR ----
+const cursor=document.getElementById('cursor');
+const ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px'});
+function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)}
+animRing();
+document.querySelectorAll('button,a,.glass-card,.product-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.transform='translate(-50%,-50%) scale(2)';ring.style.width='50px';ring.style.height='50px'});
+  el.addEventListener('mouseleave',()=>{cursor.style.transform='translate(-50%,-50%) scale(1)';ring.style.width='36px';ring.style.height='36px'});
+});
+
+// ---- 3D EARTH CANVAS ----
+(function(){
+  const canvas=document.getElementById('earth-canvas');
+  const ctx=canvas.getContext('2d');
+  let W,H,t=0;
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+  resize();window.addEventListener('resize',resize);
+  const stars=Array.from({length:200},()=>({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random(),b:Math.random()}));
+  const markers=[
+    {lat:30,lng:31,label:'Cairo',color:'#d4a84b'},
+    {lat:25,lng:55,label:'Dubai',color:'#00e5ff'},
+    {lat:51,lng:0,label:'London',color:'#d4a84b'},
+    {lat:40,lng:-74,label:'NY',color:'#00e5ff'},
+    {lat:35,lng:139,label:'Tokyo',color:'#d4a84b'},
+    {lat:-23,lng:-43,label:'São Paulo',color:'#00e5ff'},
+    {lat:55,lng:37,label:'Moscow',color:'#d4a84b'},
+    {lat:19,lng:73,label:'Mumbai',color:'#00e5ff'},
+  ];
+  function latLngToXY(lat,lng,cx,cy,R,rot){
+    const phi=(90-lat)*Math.PI/180;
+    const theta=(lng+rot)*Math.PI/180;
+    const x=R*Math.sin(phi)*Math.cos(theta);
+    const y=R*Math.cos(phi);
+    const z=R*Math.sin(phi)*Math.sin(theta);
+    return {x:cx+x,y:cy-y,z:z,visible:z>-R*.1};
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const cx=W/2,cy=H/2;
+    const R=Math.min(W,H)*.28;
+    const rot=t*12;
+    // stars
+    stars.forEach(s=>{
+      const sx=cx+s.x*(W*.5);
+      const sy=cy+s.y*(H*.5);
+      const flicker=.5+.5*Math.sin(t*2+s.b*10);
+      ctx.beginPath();
+      ctx.arc(sx,sy,s.b*.8,0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,255,255,${flicker*.4})`;
+      ctx.fill();
+    });
+    // earth glow
+    const grd=ctx.createRadialGradient(cx,cy,R*.3,cx,cy,R*1.4);
+    grd.addColorStop(0,'rgba(0,100,180,0)');
+    grd.addColorStop(.7,'rgba(0,40,80,.06)');
+    grd.addColorStop(1,'rgba(0,229,255,.04)');
+    ctx.beginPath();ctx.arc(cx,cy,R*1.4,0,Math.PI*2);ctx.fillStyle=grd;ctx.fill();
+    // earth
+    const eGrd=ctx.createRadialGradient(cx-R*.25,cy-R*.2,R*.1,cx,cy,R);
+    eGrd.addColorStop(0,'rgba(20,60,120,0.85)');
+    eGrd.addColorStop(.4,'rgba(10,40,90,0.9)');
+    eGrd.addColorStop(1,'rgba(2,8,20,0.95)');
+    ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fillStyle=eGrd;ctx.fill();
+    // grid lines
+    ctx.strokeStyle='rgba(0,229,255,0.08)';ctx.lineWidth=.5;
+    for(let lat=-60;lat<=60;lat+=30){
+      ctx.beginPath();
+      for(let lng=-180;lng<=180;lng+=5){
+        const p=latLngToXY(lat,lng,cx,cy,R,rot);
+        if(p.visible){lng===-180||!latLngToXY(lat,lng-5,cx,cy,R,rot).visible?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y)}
+      }
+      ctx.stroke();
+    }
+    for(let lng=0;lng<360;lng+=30){
+      ctx.beginPath();
+      for(let lat=-90;lat<=90;lat+=5){
+        const p=latLngToXY(lat,lng,cx,cy,R,rot);
+        if(p.visible){lat===-90?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y)}
+      }
+      ctx.stroke();
+    }
+    // markers
+    markers.forEach(m=>{
+      const p=latLngToXY(m.lat,m.lng,cx,cy,R,rot);
+      if(p.visible&&p.z>0){
+        const pulse=.5+.5*Math.sin(t*3+m.lng);
+        // ring
+        ctx.beginPath();ctx.arc(p.x,p.y,6+pulse*4,0,Math.PI*2);
+        ctx.strokeStyle=m.color+'66';ctx.lineWidth=1;ctx.stroke();
+        // dot
+        ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);
+        ctx.fillStyle=m.color;ctx.fill();
+        // glow
+        const mGrd=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,12);
+        mGrd.addColorStop(0,m.color+'55');mGrd.addColorStop(1,'transparent');
+        ctx.beginPath();ctx.arc(p.x,p.y,12,0,Math.PI*2);ctx.fillStyle=mGrd;ctx.fill();
+      }
+    });
+    // atmosphere ring
+    const atm=ctx.createRadialGradient(cx,cy,R*.95,cx,cy,R*1.08);
+    atm.addColorStop(0,'rgba(0,150,255,0.12)');
+    atm.addColorStop(1,'rgba(0,229,255,0)');
+    ctx.beginPath();ctx.arc(cx,cy,R*1.08,0,Math.PI*2);ctx.fillStyle=atm;ctx.fill();
+    t+=.003;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ---- WORLD CUP COUNTDOWN ----
+function updateCountdown(){
+  const target=new Date('2026-06-11T00:00:00');
+  const now=new Date();
+  const diff=target-now;
+  if(diff<=0){['wc-d','wc-h','wc-m','wc-s'].forEach(id=>document.getElementById(id).textContent='00');return}
+  const d=Math.floor(diff/864e5);
+  const h=Math.floor((diff%864e5)/36e5);
+  const m=Math.floor((diff%36e5)/6e4);
+  const s=Math.floor((diff%6e4)/1e3);
+  document.getElementById('wc-d').textContent=String(d).padStart(2,'0');
+  document.getElementById('wc-h').textContent=String(h).padStart(2,'0');
+  document.getElementById('wc-m').textContent=String(m).padStart(2,'0');
+  document.getElementById('wc-s').textContent=String(s).padStart(2,'0');
+}
+setInterval(updateCountdown,1000);updateCountdown();
+
+// ---- CRYPTO SIMULATION ----
+const prices={btc:68420,eth:3780,bnb:612,sol:182};
+function updateCrypto(){
+  const ids=['btc','eth','bnb','sol'];
+  const names={btc:'btcPrice',eth:'ethPrice',bnb:'bnbPrice',sol:'solPrice'};
+  const changes={btc:'btcChange',eth:'ethChange',bnb:'bnbChange',sol:'solChange'};
+  ids.forEach(id=>{
+    const delta=(Math.random()-.48)*prices[id]*.008;
+    prices[id]=Math.max(prices[id]+delta,1);
+    const pct=((delta/prices[id])*100).toFixed(2);
+    const el=document.getElementById(names[id]);
+    const cel=document.getElementById(changes[id]);
+    if(el){
+      el.textContent=prices[id]>1000?'$'+Math.round(prices[id]).toLocaleString():'$'+prices[id].toFixed(2);
+      cel.textContent=(pct>0?'+':'')+pct+'%';
+      cel.className='crypto-change '+(pct>0?'up':'down');
+    }
+  });
+}
+setInterval(updateCrypto,2500);
+
+// ---- LIVE STATS ----
+setInterval(()=>{
+  const el=document.getElementById('onlineCount');
+  if(el){const v=1200+Math.floor(Math.random()*100);el.textContent=v.toLocaleString()}
+  const tx=document.getElementById('txSec');
+  if(tx)tx.textContent=130+Math.floor(Math.random()*30);
+},3000);
+
+// ---- MINI CHART ----
+(function(){
+  const el=document.getElementById('miniChart');
+  if(!el)return;
+  const data=[40,65,45,80,60,90,75];
+  const max=Math.max(...data);
+  data.forEach((v,i)=>{
+    const bar=document.createElement('div');
+    bar.className='chart-bar';
+    const h=Math.round((v/max)*100);
+    bar.style.height=h+'%';
+    bar.style.background=i===data.length-1?'linear-gradient(180deg,var(--neon),var(--neon-dim))':'linear-gradient(180deg,var(--gold),var(--gold-dim))';
+    el.appendChild(bar);
+  });
+})();
+
+// ---- PRODUCTS ----
+const products=[
+  {cat:'ai',icon:'🤖',badge:'AI',name:'Neural Trade Bot Pro',price:'$299',desc:'Automated crypto trading with ML signals'},
+  {cat:'crypto',icon:'💎',badge:'CRYPTO',name:'Binance Portfolio Manager',price:'$149',desc:'Real-time portfolio tracking & analytics'},
+  {cat:'nft',icon:'🖼',badge:'NFT',name:'NFT Vault Premium',price:'$89',desc:'Secure NFT storage & marketplace access'},
+  {cat:'trading',icon:'📈',badge:'TRADING',name:'Quant Strategy Suite',price:'$499',desc:'Professional algorithmic trading tools'},
+  {cat:'ai',icon:'🧠',badge:'AI',name:'AI Immigration Assistant',price:'$49/mo',desc:'Smart visa & immigration guidance'},
+  {cat:'logistics',icon:'✈️',badge:'TRAVEL',name:'Global Travel Pass',price:'$199',desc:'Priority flight & hotel bookings worldwide'},
+  {cat:'crypto',icon:'🔐',badge:'CRYPTO',name:'Cold Wallet Setup',price:'$129',desc:'Hardware wallet configuration service'},
+  {cat:'ai',icon:'⚡',badge:'AI',name:'ZERO SEO Engine',price:'$79/mo',desc:'AI-powered SEO automation & content'},
+];
+function renderProducts(filter='all'){
+  const grid=document.getElementById('productsGrid');
+  grid.innerHTML='';
+  products.filter(p=>filter==='all'||p.cat===filter).forEach(p=>{
+    const div=document.createElement('div');
+    div.className='product-card';
+    div.innerHTML=`
+      <div class="product-img">${p.icon}</div>
+      <div class="product-body">
+        <span class="product-badge">${p.badge}</span>
+        <div class="product-name">${p.name}</div>
+        <div style="font-size:.78rem;color:var(--text-dim);margin:.3rem 0">${p.desc}</div>
+        <div class="product-price">${p.price}</div>
+        <div class="product-actions">
+          <button class="btn-cart">⚡ Add to Cart</button>
+          <button class="btn-wishlist">♡</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(div);
+  });
+}
+renderProducts();
+function filterCat(btn,cat){
+  document.querySelectorAll('.travel-tabs .tab-btn, section#marketplace .tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+// ---- SPORTS MATCHES ----
+const matches=[
+  {home:'🇧🇷',homeN:'Brazil',away:'🇦🇷',awayN:'Argentina',score:'2 : 1',status:'LIVE',comp:'World Cup 2026'},
+  {home:'🇫🇷',homeN:'France',away:'🇩🇪',awayN:'Germany',score:'0 : 0',status:'45\'',comp:'World Cup 2026'},
+  {home:'🇪🇬',homeN:'Egypt',away:'🇲🇦',awayN:'Morocco',score:'1 : 1',status:'LIVE',comp:'AFCON'},
+  {home:'🇪🇸',homeN:'Spain',away:'🇵🇹',awayN:'Portugal',score:'3 : 2',status:'FT',comp:'Euros'},
+  {home:'🇯🇵',homeN:'Japan',away:'🇰🇷',awayN:'S. Korea',score:'1 : 0',status:'67\'',comp:'AFC Cup'},
+  {home:'🇺🇸',homeN:'USA',away:'🇲🇽',awayN:'Mexico',score:'2 : 2',status:'LIVE',comp:'World Cup 2026'},
+];
+const matchesGrid=document.getElementById('matchesGrid');
+matches.forEach(m=>{
+  const card=document.createElement('div');
+  card.className='glass-card match-card';
+  const isLive=m.status==='LIVE'||!isNaN(m.status.replace("'",''));
+  card.innerHTML=`
+    <div class="match-header">
+      <span>${m.comp}</span>
+      <span class="${isLive&&m.status!=='FT'?'match-badge-live':''}" style="${m.status==='FT'?'color:var(--text-dim)':''}">● ${m.status}</span>
+    </div>
+    <div class="match-teams">
+      <div class="team"><span class="team-flag">${m.home}</span><div class="team-name">${m.homeN}</div></div>
+      <div class="score-box">${m.score.split(':')[0]}<span class="score-sep">:</span>${m.score.split(':')[1]}</div>
+      <div class="team"><span class="team-flag">${m.away}</span><div class="team-name">${m.awayN}</div></div>
+    </div>
+    <button class="btn-secondary" style="width:100%;margin-top:.75rem;justify-content:center;font-size:.75rem;padding:.5rem">🎯 Predict Winner</button>
+  `;
+  matchesGrid.appendChild(card);
+});
+
+// ---- LEADERBOARD ----
+const lb=[
+  {pos:1,flag:'🇪🇬',name:'Khaled M.',pts:4820,medal:'🥇'},
+  {pos:2,flag:'🇪🇸',name:'Sofia R.',pts:4310,medal:'🥈'},
+  {pos:3,flag:'🇯🇵',name:'Yuto K.',pts:3950,medal:'🥉'},
+  {pos:4,flag:'🇧🇷',name:'Liam B.',pts:3720,medal:''},
+  {pos:5,flag:'🇲🇦',name:'Aïcha B.',pts:3540,medal:''},
+];
+const lbEl=document.getElementById('leaderboard');
+lb.forEach(p=>{
+  const row=document.createElement('div');
+  row.style.cssText='display:flex;align-items:center;justify-content:space-between;padding:.5rem .75rem;background:rgba(255,255,255,.03);border-radius:8px;border:1px solid rgba(255,255,255,.05)';
+  row.innerHTML=`
+    <div style="display:flex;align-items:center;gap:.6rem">
+      <span style="font-family:'Space Mono',monospace;font-size:.8rem;color:var(--text-dim);width:1.2rem">${p.medal||p.pos}</span>
+      <span>${p.flag}</span>
+      <span style="font-size:.85rem;font-weight:600">${p.name}</span>
+    </div>
+    <span style="font-family:'Space Mono',monospace;font-size:.88rem;color:var(--gold-bright)">${p.pts.toLocaleString()}</span>
+  `;
+  lbEl.appendChild(row);
+});
+
+// ---- FLIGHTS ----
+function searchFlights(){
+  const results=document.getElementById('flightResults');
+  results.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--neon)"><div class="loading-dots"><span></span><span></span><span></span></div><p style="margin-top:.5rem;font-size:.82rem;color:var(--text-dim)">Searching 500+ airlines...</p></div>';
+  setTimeout(()=>{
+    const flights=[
+      {from:'CAI',to:'DXB',dep:'08:30',arr:'12:45',airline:'Emirates',stops:'Direct',price:'$420'},
+      {from:'CAI',to:'DXB',dep:'14:10',arr:'18:25',airline:'EgyptAir',stops:'Direct',price:'$318'},
+      {from:'CAI',to:'DXB',dep:'22:00',arr:'04:15+1',airline:'Flydubai',stops:'Direct',price:'$289'},
+    ];
+    results.innerHTML='';
+    flights.forEach(f=>{
+      const card=document.createElement('div');
+      card.className='glass-card flight-card';
+      card.innerHTML=`
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem">
+          <span style="font-size:.78rem;font-weight:600;color:var(--gold)">${f.airline}</span>
+          <span style="font-size:.7rem;color:var(--neon);background:rgba(0,229,255,.08);padding:.2rem .5rem;border-radius:4px">${f.stops}</span>
+        </div>
+        <div class="flight-route">
+          <div><div class="airport-code">${f.from}</div><div style="font-size:.68rem;color:var(--text-dim)">${f.dep}</div></div>
+          <div class="flight-line"></div>
+          <div style="text-align:right"><div class="airport-code">${f.to}</div><div style="font-size:.68rem;color:var(--text-dim)">${f.arr}</div></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="flight-price">${f.price}</div>
+          <button class="btn-cart" style="font-size:.72rem;padding:.4rem .9rem">Book →</button>
+        </div>
+      `;
+      results.appendChild(card);
+    });
+  },1800);
+}
+
+// ---- VISA DATA ----
+const visas=[
+  {flag:'🇦🇪',country:'UAE',status:'visa-free',label:'Visa Free'},
+  {flag:'🇸🇦',country:'Saudi Arabia',status:'visa-evisa',label:'eVisa'},
+  {flag:'🇩🇪',country:'Germany',status:'visa-required',label:'Visa Required'},
+  {flag:'🇹🇷',country:'Turkey',status:'visa-free',label:'Visa Free'},
+  {flag:'🇯🇴',country:'Jordan',status:'visa-free',label:'Visa Free'},
+  {flag:'🇬🇧',country:'UK',status:'visa-required',label:'Visa Required'},
+  {flag:'🇺🇸',country:'USA',status:'visa-required',label:'Visa Required'},
+  {flag:'🇮🇩',country:'Indonesia',status:'visa-evisa',label:'eVisa Available'},
+];
+const visaGrid=document.getElementById('visaGrid');
+visas.forEach(v=>{
+  const card=document.createElement('div');
+  card.className='glass-card visa-card';
+  card.innerHTML=`
+    <div class="visa-flag">${v.flag}</div>
+    <div class="visa-country">${v.country}</div>
+    <span class="visa-status ${v.status}">${v.label}</span>
+    <div style="font-size:.72rem;color:var(--text-dim);margin-top:.5rem">→ View Requirements</div>
+  `;
+  visaGrid.appendChild(card);
+});
+
+// ---- AI CHATBOT ----
+const aiResponses={
+  visa:["To travel from Egypt to UAE, Egyptian passport holders enjoy visa-free entry for up to 90 days! 🇦🇪✅","For Schengen visas, you'll need: bank statements (3 months), hotel bookings, travel insurance (€30K coverage), and an employment letter. Processing takes 15-20 days."],
+  crypto:["BTC is currently trading around $68K with strong bullish momentum above the 200-day MA. Key resistance at $72K. 📈","ETH fundamentals remain strong with the upcoming EIP upgrade. DCA strategy recommended for long-term holders.","Always remember: never invest more than you can afford to lose. DYOR! 💎"],
+  flight:["Best time to book flights is 6-8 weeks in advance! I found Cairo→Dubai from $289 on Flydubai. 🛫","Pro tip: Tuesday and Wednesday flights are typically 15-20% cheaper than weekend departures!"],
+  world:["World Cup 2026 kicks off June 11! Brazil and Argentina are favorites at 5:1 odds. France strong at 6:1. 🏆","48 teams, 104 matches across USA, Canada & Mexico. Group stage starts June 11, Final on July 19!"],
+  default:["I can help you with visa requirements, flight searches, crypto insights, and World Cup predictions! What would you like to know? 🌍","Great question! Let me pull the latest data for you... As your ZERO AI assistant, I specialize in travel, finance, and sports intelligence."]
+};
+function sendChat(){
+  const input=document.getElementById('chatInput');
+  const msgs=document.getElementById('chatMessages');
+  const text=input.value.trim();
+  if(!text)return;
+  // user msg
+  const uMsg=document.createElement('div');
+  uMsg.className='msg msg-user';
+  uMsg.textContent=text;
+  msgs.appendChild(uMsg);
+  input.value='';
+  // loading
+  const loading=document.createElement('div');
+  loading.className='msg msg-ai';
+  loading.innerHTML='<div class="loading-dots"><span></span><span></span><span></span></div>';
+  msgs.appendChild(loading);
+  msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(()=>{
+    loading.remove();
+    const lower=text.toLowerCase();
+    let resp;
+    if(lower.includes('visa')||lower.includes('immigration')||lower.includes('passport'))resp=aiResponses.visa;
+    else if(lower.includes('crypto')||lower.includes('bitcoin')||lower.includes('btc')||lower.includes('eth'))resp=aiResponses.crypto;
+    else if(lower.includes('flight')||lower.includes('hotel')||lower.includes('travel'))resp=aiResponses.flight;
+    else if(lower.includes('world cup')||lower.includes('football')||lower.includes('soccer')||lower.includes('fifa'))resp=aiResponses.world;
+    else resp=aiResponses.default;
+    const r=resp[Math.floor(Math.random()*resp.length)];
+    const aMsg=document.createElement('div');
+    aMsg.className='msg msg-ai';
+    aMsg.textContent='🤖 '+r;
+    msgs.appendChild(aMsg);
+    msgs.scrollTop=msgs.scrollHeight;
+  },1200);
+}
+
+// ---- ADMIN LOGIN ----
+function tryAdminLogin(){
+  const email=document.getElementById('adminEmail').value;
+  const pass=document.getElementById('adminPass').value;
+  if(email==='shahmed754@gmail.com'&&pass.length>=6){
+    document.getElementById('adminLocked').style.display='none';
+    document.getElementById('adminPanel').style.display='block';
+  } else {
+    const btn=event.target;
+    btn.textContent='❌ Access Denied';
+    btn.style.background='var(--red)';
+    setTimeout(()=>{btn.textContent='🔓 Authenticate';btn.style.background=''},2000);
+  }
+}
+
+// ---- LIVE ACTIVITY POPUPS ----
+const activities=[
+  {flag:'🇪🇬',msg:'<strong>Ahmed K.</strong> just purchased Neural Trade Bot from Cairo'},
+  {flag:'🇦🇪',msg:'<strong>Sara M.</strong> booked a flight Cairo → Dubai'},
+  {flag:'🇸🇦',msg:'<strong>Omar F.</strong> joined the WC2026 prediction pool'},
+  {flag:'🇬🇧',msg:'<strong>James T.</strong> deposited 0.05 BTC to wallet'},
+  {flag:'🇫🇷',msg:'<strong>Marie L.</strong> redeemed 500 loyalty points'},
+  {flag:'🇯🇵',msg:'<strong>Yuki S.</strong> listed a new NFT for sale'},
+  {flag:'🇧🇷',msg:'<strong>Carlos M.</strong> predicted Brazil wins the final 🏆'},
+  {flag:'🇩🇪',msg:'<strong>Hans K.</strong> signed up for ZERO Pro membership'},
+];
+let actIdx=0;
+const popup=document.getElementById('activityPopup');
+function showActivity(){
+  const a=activities[actIdx%activities.length];
+  document.querySelector('.activity-avatar').textContent=a.flag;
+  document.getElementById('activityMsg').innerHTML=a.msg;
+  document.getElementById('activityTime').textContent='Just now';
+  popup.classList.add('show');
+  setTimeout(()=>popup.classList.remove('show'),4000);
+  actIdx++;
+}
+setTimeout(()=>{showActivity();setInterval(showActivity,8000)},3000);
+
+// ---- LANG TOGGLE ----
+let isAr=false;
+document.getElementById('langToggle').addEventListener('click',function(){
+  isAr=!isAr;
+  document.documentElement.dir=isAr?'rtl':'ltr';
+  document.documentElement.lang=isAr?'ar':'en';
+  document.body.style.fontFamily=isAr?"'Cairo',sans-serif":"'Syne',sans-serif";
+  this.textContent=isAr?'🌐 EN':'🌐 AR';
+  document.querySelector('.nav-logo').textContent=isAr?'زيرو':'ZERO';
+  document.querySelectorAll('.section-label').forEach(el=>{});
+});
+
+// ---- SIGN IN MODAL ----
+function showSignIn(){
+  const overlay=document.createElement('div');
+  overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:2000;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px)';
+  overlay.innerHTML=`
+    <div style="background:rgba(7,9,15,.98);border:1px solid rgba(212,168,75,.25);border-radius:24px;padding:2.5rem;max-width:400px;width:90%;text-align:center">
+      <div style="font-family:'Space Mono',monospace;font-size:2rem;background:linear-gradient(135deg,#f5c842,#00e5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;margin-bottom:.5rem">ZERO</div>
+      <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:1.5rem">Sign in to access your Global Empire</p>
+      <input class="field-input" type="email" placeholder="your@email.com" style="width:100%;margin-bottom:.75rem"/>
+      <input class="field-input" type="password" placeholder="••••••••" style="width:100%;margin-bottom:1rem"/>
+      <button class="btn-primary" style="width:100%;justify-content:center;font-size:.9rem;padding:.75rem">⚡ Sign In</button>
+      <div style="margin-top:.75rem;font-size:.75rem;color:var(--text-dim)">New to ZERO? <a href="#" style="color:var(--gold)">Create Account</a></div>
+      <div style="margin-top:.5rem;font-size:.68rem;color:rgba(255,255,255,.2)">Protected by Zero Shield · Zero-Knowledge Auth</div>
+      <button onclick="this.closest('[style]').remove()" style="position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--text-dim);font-size:1.5rem;cursor:pointer">×</button>
+    </div>
+  `;
+  overlay.style.position='fixed';
+  overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove()});
+  document.body.appendChild(overlay);
+}
+
+// ---- SCROLL ANIMATIONS ----
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:.1});
+document.querySelectorAll('.glass-card,.product-card,.match-card,.visa-card,.flight-card').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(30px)';
+  el.style.transition='opacity .6s ease,transform .6s ease';
+  observer.observe(el);
+});
+
+// ---- GEO DETECT (simulated) ----
+const regions={EG:{currency:'EGP',lang:'ar',symbol:'ج.م'},AE:{currency:'AED',lang:'en',symbol:'د.إ'},US:{currency:'USD',lang:'en',symbol:'$'},GB:{currency:'GBP',lang:'en',symbol:'£'}};
+// Detect via timezone approximation
+const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+if(tz.includes('Cairo')||tz.includes('Egypt')){
+  // Would auto-switch to Arabic
+}
+</script>
+</body>
+</html>
